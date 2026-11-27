@@ -13,7 +13,8 @@
     "demo:art": "node scripts/generate-demo-art.mts",
     "db:seed": "node --env-file=.env.local scripts/seed-demo.mts",
     "test:rls": "node --env-file=.env.local scripts/test-rls.mts",
-    "test:e2e": "node --env-file=.env.local scripts/e2e-smoke.mts"
+    "test:e2e": "node --env-file=.env.local scripts/e2e-smoke.mts",
+    "prebuild": "node scripts/check-env.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

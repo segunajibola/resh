@@ -12,7 +12,7 @@
 function required(name: string, value: string | undefined): string {
   if (!value) {
     throw new Error(
-      `Missing environment variable ${name}. Copy .env.example to .env.local and fill it in.`,
+      `Missing environment variable ${name}. Locally: add it to .env.local. On Vercel: Settings → Environment Variables, then redeploy.`,
     );
   }
   return value;
