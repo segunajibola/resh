@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Sandal Royale by RESH">
+<title>Sandal Royale by RESH</title>
+<defs>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="softer" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 0.15  0 0 0 0 0.14  0 0 0 0 0.12  0 0 0 0.05 0"/>
+    </filter>
+  </defs>
+<rect width="800" height="1000" fill="#F3EFE7"/>
+     <path d="M 190 850 L 190 360 A 210 210 0 0 1 610 360 L 610 850 Z" fill="#E6D9C7" opacity="1"/>
+     <g>
+    <rect x="170" y="780" width="460" height="220" fill="#ddd0bf"/>
+    <rect x="170" y="780" width="460" height="18" fill="#e9e0d5"/>
+    <rect x="482.8" y="780" width="147.20000000000002" height="220" fill="#25231F" opacity="0.05"/>
+  </g>
+     <g transform="translate(640 785) rotate(14)" opacity="0.55">
+    <path d="M 0 0 Q 6 -130 0 -260" stroke="#A89582" stroke-width="2" fill="none"/>
+    <ellipse cx="14" cy="-65" rx="16" ry="5" transform="rotate(-35 14 -65)" fill="#A89582"/><ellipse cx="-14" cy="-91" rx="16" ry="5" transform="rotate(35 -14 -91)" fill="#A89582"/><ellipse cx="14" cy="-116.99999999999999" rx="16" ry="5" transform="rotate(-35 14 -116.99999999999999)" fill="#A89582"/><ellipse cx="-14" cy="-143" rx="16" ry="5" transform="rotate(35 -14 -143)" fill="#A89582"/><ellipse cx="14" cy="-168.99999999999997" rx="16" ry="5" transform="rotate(-35 14 -168.99999999999997)" fill="#A89582"/><ellipse cx="-14" cy="-195" rx="16" ry="5" transform="rotate(35 -14 -195)" fill="#A89582"/><ellipse cx="14" cy="-221" rx="16" ry="5" transform="rotate(-35 14 -221)" fill="#A89582"/>
+  </g>
+     <g>
+    <ellipse cx="400" cy="789.4" rx="159.03" ry="19.0836" fill="#25231F" opacity="0.18" filter="url(#soft)"/>
+    <clipPath id="oil9"><rect x="271.75" y="514" width="256.5" height="270" rx="27"/></clipPath>
+    <rect x="271.75" y="514" width="256.5" height="270" rx="27" fill="#ffffff" fill-opacity="0.35"/>
+    <g clip-path="url(#oil9)">
+      <rect x="271.75" y="584.2" width="256.5" height="270" fill="#7d5a2e" opacity="0.92"/>
+      <rect x="271.75" y="584.2" width="256.5" height="8.100000000000001" fill="#ab9477" opacity="0.7"/>
+      <rect x="430.78" y="514" width="97.47" height="270" fill="#25231F" opacity="0.08"/>
+      <rect x="271.75" y="762.4" width="256.5" height="21.6" fill="#ffffff" opacity="0.28"/>
+    </g>
+    <rect x="271.75" y="514" width="256.5" height="270" rx="27" fill="none" stroke="#25231F" stroke-opacity="0.22" stroke-width="1.89"/>
+    <rect x="293.35" y="535.6" width="16.200000000000003" height="216" rx="8.100000000000001" fill="#ffffff" opacity="0.55"/>
+    <rect x="363.55" y="484.3" width="72.9" height="31.700000000000003" fill="#ffffff" fill-opacity="0.45" stroke="#25231F" stroke-opacity="0.2" stroke-width="1.62"/>
+    <rect x="350.05" y="281.8" width="99.9" height="202.5" rx="10.8" fill="#B49A72"/>
+    <rect x="350.05" y="281.8" width="31.968000000000004" height="202.5" rx="10.8" fill="#ffffff" opacity="0.22"/>
+    <rect x="417.98199999999997" y="281.8" width="31.968000000000004" height="202.5" fill="#25231F" opacity="0.12"/>
+    <rect x="350.05" y="460" width="99.9" height="6.75" fill="#877456"/>
+    <g>
+    <rect x="320.35" y="634.15" width="159.3" height="83.7" fill="#FAF9F6" opacity="0.94"/>
+    <rect x="325.75" y="639.55" width="148.5" height="72.9" fill="none" stroke="#B49A72" stroke-width="1.08"/>
+    <text x="400" y="669.304" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.475000000000001" letter-spacing="4.32" fill="#25231F">RESH</text>
+    <text x="400" y="698.599" text-anchor="middle" font-family="'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif" font-style="italic" font-size="18.900000000000002" fill="#25231F">Sandal Royale</text>
+  </g>
+  </g>
+<rect width="800" height="1000" filter="url(#grain)"/>
+</svg>

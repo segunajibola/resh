@@ -1,26 +1,188 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * RESH design tokens
+ * ------------------------------------------------------------------
+ * Tailwind v4 is configured here (there is no tailwind.config file).
+ *
+ * Brand palette (use these names in components):
+ *   bg-ivory        #FAF9F6  warm white — page background
+ *   bg-cream        #F3EFE7  soft section background, cards
+ *   bg-sand         #E6D9C7  beige — borders, dividers, image backdrops
+ *   text-taupe      #A89582  DECORATIVE ONLY on light backgrounds (2.7:1)
+ *   text-taupe-deep #6B5E50  secondary / muted text (AA on all light bgs)
+ *   bg-charcoal     #25231F  primary text, primary buttons, footer
+ *   text-gold       #B49A72  DECORATIVE ONLY on light bgs; fine as text on charcoal
+ *   text-gold-deep  #6E5A3E  gold-toned text on light backgrounds (AA)
+ *
+ * shadcn/ui reads the semantic variables in :root (--background, --primary…),
+ * which are mapped onto the palette so its components match the brand.
+ */
 
 @theme inline {
+  /* Fonts — the CSS variables are set by next/font in app/layout.tsx */
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-cormorant);
+  --font-heading: var(--font-cormorant);
+
+  /* Brand palette */
+  --color-ivory: #faf9f6;
+  --color-cream: #f3efe7;
+  --color-sand: #e6d9c7;
+  --color-taupe: #a89582;
+  --color-taupe-deep: #6b5e50;
+  --color-charcoal: #25231f;
+  --color-gold: #b49a72;
+  --color-gold-deep: #6e5a3e;
+
+  /* Status (used sparingly: stock, payment and order badges) */
+  --color-success: #3f6b4e;
+  --color-success-soft: #e7efe8;
+  --color-warning: #8a5a14;
+  --color-warning-soft: #f6ecda;
+  --color-danger: #9b2c2c;
+  --color-danger-soft: #f6e3e1;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-deep: #0f7a41; /* 5.1:1 with ivory text */
+
+  /* shadcn semantic tokens */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Near-square corners read as more editorial than rounded "app" corners */
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+
+  /* Wide letter-spacing used for small uppercase labels */
+  --tracking-eyebrow: 0.22em;
+
+  /* Motion: one gentle easing curve used everywhere */
+  --ease-luxe: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --radius: 0.25rem;
+
+  --background: #faf9f6;
+  --foreground: #25231f;
+  --card: #faf9f6;
+  --card-foreground: #25231f;
+  --popover: #faf9f6;
+  --popover-foreground: #25231f;
+  --primary: #25231f;
+  --primary-foreground: #faf9f6;
+  --secondary: #f3efe7;
+  --secondary-foreground: #25231f;
+  --muted: #f3efe7;
+  --muted-foreground: #6b5e50;
+  --accent: #f3efe7;
+  --accent-foreground: #25231f;
+  --destructive: #9b2c2c;
+  --border: #e6d9c7;
+  --input: #d9cab5;
+  --ring: #6e5a3e;
+
+  --chart-1: #25231f;
+  --chart-2: #b49a72;
+  --chart-3: #6b5e50;
+  --chart-4: #a89582;
+  --chart-5: #e6d9c7;
+
+  --sidebar: #f3efe7;
+  --sidebar-foreground: #25231f;
+  --sidebar-primary: #25231f;
+  --sidebar-primary-foreground: #faf9f6;
+  --sidebar-accent: #e6d9c7;
+  --sidebar-accent-foreground: #25231f;
+  --sidebar-border: #e6d9c7;
+  --sidebar-ring: #6e5a3e;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif font-normal tracking-tight text-balance;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  ::selection {
+    @apply bg-sand text-charcoal;
+  }
+  /* Always keep a visible keyboard focus indicator */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold-deep;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  /* Small uppercase label above headings: <p class="eyebrow">New arrivals</p> */
+  .eyebrow {
+    @apply text-[0.6875rem] font-medium uppercase tracking-eyebrow text-taupe-deep;
+  }
+  /* Page-width container used by every section */
+  .container-luxe {
+    @apply mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-12;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

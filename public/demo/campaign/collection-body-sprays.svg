@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Body spray cans">
+<title>Body spray cans</title>
+<defs>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="softer" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 0.15  0 0 0 0 0.14  0 0 0 0 0.12  0 0 0 0.05 0"/>
+    </filter>
+  </defs>
+<rect width="800" height="1000" fill="#F3EFE7"/>
+     <path d="M 160 920 L 160 360 A 240 240 0 0 1 640 360 L 640 920 Z" fill="#E6D9C7" opacity="1"/>
+     
+     <g>
+    <rect x="170" y="830" width="260" height="170" fill="#e0dcd5"/>
+    <rect x="170" y="830" width="260" height="18" fill="#ebe8e4"/>
+    <rect x="346.8" y="830" width="83.2" height="170" fill="#25231F" opacity="0.05"/>
+  </g><g>
+    <rect x="400" y="790" width="220" height="210" fill="#e0dcd5"/>
+    <rect x="400" y="790" width="220" height="18" fill="#ebe8e4"/>
+    <rect x="549.6" y="790" width="70.4" height="210" fill="#25231F" opacity="0.05"/>
+  </g>
+     <g>
+    <ellipse cx="300" cy="834.2" rx="95.55" ry="11.466" fill="#25231F" opacity="0.18" filter="url(#soft)"/>
+    <path d="M 231.75 821.6
+    L 231.75 479.3
+    Q 231.75 452 269.97 452
+    L 330.03 452
+    Q 368.25 452 368.25 479.3
+    L 368.25 821.6
+    Q 368.25 830 359.85 830
+    L 240.15 830
+    Q 231.75 830 231.75 821.6 Z" fill="#2f2c27"/>
+    <rect x="248.13" y="462.5" width="16.38" height="352.8" fill="#ffffff" opacity="0.12"/>
+    <rect x="327.3" y="458.3" width="40.949999999999996" height="363.3" fill="#25231F" opacity="0.12"/>
+    <rect x="231.75" y="761.96" width="136.5" height="3.1500000000000004" fill="#B49A72"/>
+    <rect x="238.05" y="361.7" width="123.9" height="96.60000000000001" rx="12.600000000000001" fill="#B49A72"/>
+    <rect x="238.05" y="361.7" width="34.69200000000001" height="96.60000000000001" rx="12.600000000000001" fill="#ffffff" opacity="0.18"/>
+    
+  </g><g>
+    <ellipse cx="510" cy="794" rx="91" ry="10.92" fill="#25231F" opacity="0.18" filter="url(#soft)"/>
+    <path d="M 445 782
+    L 445 456
+    Q 445 430 481.4 430
+    L 538.6 430
+    Q 575 430 575 456
+    L 575 782
+    Q 575 790 567 790
+    L 453 790
+    Q 445 790 445 782 Z" fill="#5d6b70"/>
+    <rect x="460.6" y="440" width="15.6" height="336" fill="#ffffff" opacity="0.12"/>
+    <rect x="536" y="436" width="39" height="346" fill="#25231F" opacity="0.12"/>
+    <rect x="445" y="725.2" width="130" height="3" fill="#B49A72"/>
+    <rect x="451" y="344" width="118" height="92" rx="12" fill="#B49A72"/>
+    <rect x="451" y="344" width="33.040000000000006" height="92" rx="12" fill="#ffffff" opacity="0.18"/>
+    
+  </g>
+<rect width="800" height="1000" filter="url(#grain)"/>
+</svg>

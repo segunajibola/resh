@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Soft Petal by RESH">
+<title>Soft Petal by RESH</title>
+<defs>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="softer" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 0.15  0 0 0 0 0.14  0 0 0 0 0.12  0 0 0 0.05 0"/>
+    </filter>
+  </defs>
+<rect width="800" height="1000" fill="#E6D9C7"/>
+     <path d="M 190 850 L 190 360 A 210 210 0 0 1 610 360 L 610 850 Z" fill="#f4f1e9" opacity="1"/>
+     <g>
+    <rect x="170" y="780" width="460" height="220" fill="#cabfaf"/>
+    <rect x="170" y="780" width="460" height="18" fill="#ddd5cb"/>
+    <rect x="482.8" y="780" width="147.20000000000002" height="220" fill="#25231F" opacity="0.05"/>
+  </g>
+     <g transform="translate(640 785) rotate(14)" opacity="0.55">
+    <path d="M 0 0 Q 6 -130 0 -260" stroke="#A89582" stroke-width="2" fill="none"/>
+    <ellipse cx="14" cy="-65" rx="16" ry="5" transform="rotate(-35 14 -65)" fill="#A89582"/><ellipse cx="-14" cy="-91" rx="16" ry="5" transform="rotate(35 -14 -91)" fill="#A89582"/><ellipse cx="14" cy="-116.99999999999999" rx="16" ry="5" transform="rotate(-35 14 -116.99999999999999)" fill="#A89582"/><ellipse cx="-14" cy="-143" rx="16" ry="5" transform="rotate(35 -14 -143)" fill="#A89582"/><ellipse cx="14" cy="-168.99999999999997" rx="16" ry="5" transform="rotate(-35 14 -168.99999999999997)" fill="#A89582"/><ellipse cx="-14" cy="-195" rx="16" ry="5" transform="rotate(35 -14 -195)" fill="#A89582"/><ellipse cx="14" cy="-221" rx="16" ry="5" transform="rotate(-35 14 -221)" fill="#A89582"/>
+  </g>
+     <g>
+    <ellipse cx="400" cy="788.6" rx="104.64999999999999" ry="12.557999999999998" fill="#25231F" opacity="0.18" filter="url(#soft)"/>
+    <path d="M 325.25 774.8
+    L 325.25 399.90000000000003
+    Q 325.25 370.00000000000006 367.11 370.00000000000006
+    L 432.89 370.00000000000006
+    Q 474.75 370.00000000000006 474.75 399.90000000000003
+    L 474.75 774.8
+    Q 474.75 784 465.55 784
+    L 334.45 784
+    Q 325.25 784 325.25 774.8 Z" fill="#d8c3c6"/>
+    <rect x="343.19" y="381.50000000000006" width="17.939999999999998" height="386.3999999999999" fill="#ffffff" opacity="0.3"/>
+    <rect x="429.9" y="376.90000000000003" width="44.85" height="397.8999999999999" fill="#25231F" opacity="0.12"/>
+    <rect x="325.25" y="709.48" width="149.5" height="3.4499999999999997" fill="#B49A72"/>
+    <rect x="332.15" y="271.1" width="135.7" height="105.8" rx="13.799999999999999" fill="#25231F"/>
+    <rect x="332.15" y="271.1" width="37.996" height="105.8" rx="13.799999999999999" fill="#ffffff" opacity="0.18"/>
+    <text x="400" y="519.04" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" letter-spacing="5.175" fill="#25231F">RESH</text>
+           <text x="400" y="564.58" text-anchor="middle" font-family="'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif" font-style="italic" font-size="21.849999999999998" fill="#25231F">Soft Petal</text>
+           <line x1="379.3" y1="585.28" x2="420.7" y2="585.28" stroke="#B49A72" stroke-width="1.15"/>
+  </g>
+<rect width="800" height="1000" filter="url(#grain)"/>
+</svg>

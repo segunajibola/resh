@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Fragrances for women">
+<title>Fragrances for women</title>
+<defs>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="softer" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 0.15  0 0 0 0 0.14  0 0 0 0 0.12  0 0 0 0.05 0"/>
+    </filter>
+  </defs>
+<rect width="800" height="1000" fill="#F3EFE7"/>
+     <path d="M 160 920 L 160 360 A 240 240 0 0 1 640 360 L 640 920 Z" fill="#eadfcf" opacity="1"/>
+     <g transform="translate(140 805) rotate(-14)" opacity="0.5">
+    <path d="M 0 0 Q 6 -120 0 -240" stroke="#A89582" stroke-width="2" fill="none"/>
+    <ellipse cx="14" cy="-60" rx="16" ry="5" transform="rotate(-35 14 -60)" fill="#A89582"/><ellipse cx="-14" cy="-84" rx="16" ry="5" transform="rotate(35 -14 -84)" fill="#A89582"/><ellipse cx="14" cy="-107.99999999999999" rx="16" ry="5" transform="rotate(-35 14 -107.99999999999999)" fill="#A89582"/><ellipse cx="-14" cy="-132" rx="16" ry="5" transform="rotate(35 -14 -132)" fill="#A89582"/><ellipse cx="14" cy="-155.99999999999997" rx="16" ry="5" transform="rotate(-35 14 -155.99999999999997)" fill="#A89582"/><ellipse cx="-14" cy="-180" rx="16" ry="5" transform="rotate(35 -14 -180)" fill="#A89582"/><ellipse cx="14" cy="-204" rx="16" ry="5" transform="rotate(-35 14 -204)" fill="#A89582"/>
+  </g>
+     <g>
+    <rect x="170" y="800" width="260" height="200" fill="#e0dcd5"/>
+    <rect x="170" y="800" width="260" height="18" fill="#ebe8e4"/>
+    <rect x="346.8" y="800" width="83.2" height="200" fill="#25231F" opacity="0.05"/>
+  </g><g>
+    <rect x="430" y="830" width="200" height="170" fill="#e0dcd5"/>
+    <rect x="430" y="830" width="200" height="18" fill="#ebe8e4"/>
+    <rect x="566" y="830" width="64" height="170" fill="#25231F" opacity="0.05"/>
+  </g>
+     <g>
+    <ellipse cx="300" cy="804.2" rx="123.69" ry="14.842799999999999" fill="#25231F" opacity="0.18" filter="url(#soft)"/>
+    <clipPath id="oil33"><rect x="200.25" y="590" width="199.5" height="210" rx="21"/></clipPath>
+    <rect x="200.25" y="590" width="199.5" height="210" rx="21" fill="#ffffff" fill-opacity="0.35"/>
+    <g clip-path="url(#oil33)">
+      <rect x="200.25" y="644.6" width="199.5" height="210" fill="#a8585f" opacity="0.92"/>
+      <rect x="200.25" y="644.6" width="199.5" height="6.300000000000001" fill="#c69297" opacity="0.7"/>
+      <rect x="323.94" y="590" width="75.81" height="210" fill="#25231F" opacity="0.08"/>
+      <rect x="200.25" y="783.2" width="199.5" height="16.8" fill="#ffffff" opacity="0.28"/>
+    </g>
+    <rect x="200.25" y="590" width="199.5" height="210" rx="21" fill="none" stroke="#25231F" stroke-opacity="0.22" stroke-width="1.47"/>
+    <rect x="217.05" y="606.8" width="12.600000000000001" height="168" rx="6.300000000000001" fill="#ffffff" opacity="0.55"/>
+    <rect x="271.65" y="566.9" width="56.7" height="25.1" fill="#ffffff" fill-opacity="0.45" stroke="#25231F" stroke-opacity="0.2" stroke-width="1.26"/>
+    <rect x="261.15" y="409.4" width="77.7" height="157.5" rx="8.4" fill="#B49A72"/>
+    <rect x="261.15" y="409.4" width="24.864" height="157.5" rx="8.4" fill="#ffffff" opacity="0.22"/>
+    <rect x="313.986" y="409.4" width="24.864" height="157.5" fill="#25231F" opacity="0.12"/>
+    <rect x="261.15" y="548" width="77.7" height="5.25" fill="#877456"/>
+    
+  </g><g>
+    <ellipse cx="530" cy="833.8" rx="87.78" ry="10.5336" fill="#25231F" opacity="0.18" filter="url(#soft)"/>
+    <clipPath id="mist34"><rect x="463.5" y="478.5" width="133" height="351.5" rx="17.099999999999998"/></clipPath>
+    <g clip-path="url(#mist34)">
+      <rect x="463.5" y="478.5" width="133" height="351.5" fill="#eacbc9"/>
+      <rect x="463.5" y="541.77" width="133" height="351.5" fill="#e3b9b7" opacity="0.65"/>
+      <rect x="551.28" y="478.5" width="45.220000000000006" height="351.5" fill="#25231F" opacity="0.07"/>
+      <rect x="463.5" y="478.5" width="133" height="351.5" fill="#ffffff" opacity="0.18"/>
+    </g>
+    <rect x="463.5" y="478.5" width="133" height="351.5" rx="17.099999999999998" fill="none" stroke="#25231F" stroke-opacity="0.16" stroke-width="1.14"/>
+    <rect x="476.8" y="499.4" width="9.5" height="294.5" rx="4.75" fill="#ffffff" opacity="0.5"/>
+    <rect x="495.8" y="455.7" width="68.39999999999999" height="24.799999999999997" rx="2.8499999999999996" fill="#B49A72"/>
+    <rect x="495.8" y="455.7" width="20.519999999999996" height="24.799999999999997" fill="#ffffff" opacity="0.25"/>
+    <rect x="524.3" y="442.4" width="11.399999999999999" height="15.2" fill="#907b5b"/>
+    <rect x="508.15" y="400.59999999999997" width="43.699999999999996" height="41.8" rx="5.699999999999999" fill="#FAF9F6" stroke="#25231F" stroke-opacity="0.15" stroke-width="1.14"/>
+    <rect x="549.95" y="413.14" width="11.399999999999999" height="7.6" rx="1.9" fill="#FAF9F6" stroke="#25231F" stroke-opacity="0.15"/>
+    
+  </g>
+<rect width="800" height="1000" filter="url(#grain)"/>
+</svg>

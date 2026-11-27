@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Coconut Breeze by Atelier Noor">
+<title>Coconut Breeze by Atelier Noor</title>
+<defs>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="softer" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 0.15  0 0 0 0 0.14  0 0 0 0 0.12  0 0 0 0.05 0"/>
+    </filter>
+  </defs>
+<rect width="800" height="1000" fill="#E6D9C7"/>
+     <path d="M 190 850 L 190 360 A 210 210 0 0 1 610 360 L 610 850 Z" fill="#f4f1e9" opacity="1"/>
+     <g>
+    <rect x="170" y="780" width="460" height="220" fill="#cabfaf"/>
+    <rect x="170" y="780" width="460" height="18" fill="#ddd5cb"/>
+    <rect x="482.8" y="780" width="147.20000000000002" height="220" fill="#25231F" opacity="0.05"/>
+  </g>
+     <g transform="translate(640 785) rotate(14)" opacity="0.55">
+    <path d="M 0 0 Q 6 -130 0 -260" stroke="#A89582" stroke-width="2" fill="none"/>
+    <ellipse cx="14" cy="-65" rx="16" ry="5" transform="rotate(-35 14 -65)" fill="#A89582"/><ellipse cx="-14" cy="-91" rx="16" ry="5" transform="rotate(35 -14 -91)" fill="#A89582"/><ellipse cx="14" cy="-116.99999999999999" rx="16" ry="5" transform="rotate(-35 14 -116.99999999999999)" fill="#A89582"/><ellipse cx="-14" cy="-143" rx="16" ry="5" transform="rotate(35 -14 -143)" fill="#A89582"/><ellipse cx="14" cy="-168.99999999999997" rx="16" ry="5" transform="rotate(-35 14 -168.99999999999997)" fill="#A89582"/><ellipse cx="-14" cy="-195" rx="16" ry="5" transform="rotate(35 -14 -195)" fill="#A89582"/><ellipse cx="14" cy="-221" rx="16" ry="5" transform="rotate(-35 14 -221)" fill="#A89582"/>
+  </g>
+     <g>
+    <ellipse cx="400" cy="788.6" rx="106.26" ry="12.7512" fill="#25231F" opacity="0.18" filter="url(#soft)"/>
+    <clipPath id="mist15"><rect x="319.5" y="358.50000000000006" width="161" height="425.49999999999994" rx="20.7"/></clipPath>
+    <g clip-path="url(#mist15)">
+      <rect x="319.5" y="358.50000000000006" width="161" height="425.49999999999994" fill="#f3ebdd"/>
+      <rect x="319.5" y="435.09000000000003" width="161" height="425.49999999999994" fill="#efe4d2" opacity="0.65"/>
+      <rect x="425.76" y="358.50000000000006" width="54.74" height="425.49999999999994" fill="#25231F" opacity="0.07"/>
+      <rect x="319.5" y="358.50000000000006" width="161" height="425.49999999999994" fill="#ffffff" opacity="0.18"/>
+    </g>
+    <rect x="319.5" y="358.50000000000006" width="161" height="425.49999999999994" rx="20.7" fill="none" stroke="#25231F" stroke-opacity="0.16" stroke-width="1.38"/>
+    <rect x="335.6" y="383.80000000000007" width="11.5" height="356.49999999999994" rx="5.75" fill="#ffffff" opacity="0.5"/>
+    <rect x="358.6" y="330.90000000000003" width="82.8" height="29.599999999999998" rx="3.4499999999999997" fill="#B49A72"/>
+    <rect x="358.6" y="330.90000000000003" width="24.84" height="29.599999999999998" fill="#ffffff" opacity="0.25"/>
+    <rect x="393.1" y="314.8" width="13.799999999999999" height="18.4" fill="#907b5b"/>
+    <rect x="373.55" y="264.20000000000005" width="52.9" height="50.599999999999994" rx="6.8999999999999995" fill="#FAF9F6" stroke="#25231F" stroke-opacity="0.15" stroke-width="1.38"/>
+    <rect x="424.15" y="279.38" width="13.799999999999999" height="9.2" rx="2.3" fill="#FAF9F6" stroke="#25231F" stroke-opacity="0.15"/>
+    <g>
+    <rect x="337.9" y="562.2800000000001" width="124.19999999999999" height="69" fill="#FAF9F6" opacity="0.94"/>
+    <rect x="342.5" y="566.8800000000001" width="114.99999999999999" height="59.8" fill="none" stroke="#B49A72" stroke-width="0.9199999999999999"/>
+    <text x="400" y="591.2600000000001" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="9.774999999999999" letter-spacing="3.6799999999999997" fill="#25231F">ATELIER NOOR</text>
+    <text x="400" y="615.4100000000001" text-anchor="middle" font-family="'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif" font-style="italic" font-size="16.099999999999998" fill="#25231F">Coconut Breeze</text>
+  </g>
+  </g>
+<rect width="800" height="1000" filter="url(#grain)"/>
+</svg>
