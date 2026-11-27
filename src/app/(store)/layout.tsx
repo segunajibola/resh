@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { WhatsAppFloat } from "@/components/layout/whatsapp-float";
 import { CartDrawer } from "@/components/cart/cart-drawer";
 import { WishlistSync } from "@/components/account/wishlist-sync";
+import { CartSync } from "@/components/account/cart-sync";
 import { getStoreSettings } from "@/lib/queries/catalog";
 
 /**
@@ -30,6 +31,7 @@ export default async function StoreLayout({ children }: LayoutProps<"/">) {
       <WhatsAppFloat number={settings.whatsappNumber} />
       <CartDrawer />
       <WishlistSync />
+      <CartSync />
     </>
   );
 }

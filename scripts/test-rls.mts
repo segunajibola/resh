@@ -130,6 +130,27 @@ try {
       address_line1: "x", city: "x", state: "x", payment_method: "paystack", subtotal: 0, total: 0, payment_status: "paid",
     });
     expect("cannot create orders directly (server-only)", Boolean(orderInsert));
+
+    // An order placed (by the server) for customer A.
+    const { data: placed } = await service
+      .from("orders")
+      .insert({
+        idempotency_key: crypto.randomUUID(), user_id: a.id, email: "a@example.com", full_name: "Test A", phone: "08000000000",
+        address_line1: "1 Test Street", city: "Abuja", state: "FCT (Abuja)", payment_method: "pay_on_delivery",
+        subtotal: 1000, total: 1000,
+      })
+      .select("id")
+      .single();
+    const { data: ownOrders } = await a.client.from("orders").select("id, public_token");
+    expect("customer sees their own order", ownOrders?.length === 1 && ownOrders[0].id === placed?.id);
+    const { data: otherOrders } = await b.client.from("orders").select("id").eq("id", placed?.id ?? "");
+    expect("other customers can't see it", (otherOrders ?? []).length === 0);
+    const { data: anonOrders } = await anon.from("orders").select("id").eq("id", placed?.id ?? "");
+    expect("anonymous visitors can't see it", (anonOrders ?? []).length === 0);
+    await a.client.from("orders").update({ payment_status: "paid", total: 0 }).eq("id", placed?.id ?? "");
+    const { data: after } = await service.from("orders").select("payment_status, total").eq("id", placed?.id ?? "").single();
+    expect("customer can't mark their order paid or change totals", after?.payment_status === "pending" && after?.total === 1000);
+    if (placed) await service.from("orders").delete().eq("id", placed.id);
   }
 
   console.log("\nReviews");

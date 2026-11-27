@@ -14,7 +14,8 @@
     "db:seed": "node --env-file=.env.local scripts/seed-demo.mts",
     "test:rls": "node --env-file=.env.local scripts/test-rls.mts",
     "test:e2e": "node --env-file=.env.local scripts/e2e-smoke.mts",
-    "prebuild": "node scripts/check-env.mjs"
+    "prebuild": "node scripts/check-env.mjs",
+    "test:checkout": "node --env-file=.env.local scripts/test-checkout.mts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

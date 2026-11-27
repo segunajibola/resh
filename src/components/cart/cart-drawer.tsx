@@ -13,8 +13,8 @@ import { whatsappLink, whatsappOrderMessage } from "@/lib/whatsapp";
  * Slide-out shopping bag. Mounted once in the store layout and opened from
  * the header or any "Add to bag" button.
  *
- * Checkout (Paystack, Flutterwave, transfer, pay on delivery) is added in
- * Phase 4–5; until then customers can send the whole bag as a WhatsApp order.
+ * Leads to the full bag page and checkout; customers can also send the whole
+ * bag as a WhatsApp order.
  */
 export function CartDrawer() {
   const open = cartDrawer.useValue();
@@ -128,19 +128,23 @@ export function CartDrawer() {
               </p>
               <div className="mt-5 flex flex-col gap-2.5">
                 <Button asChild variant="luxe" size="xl" className="w-full">
-                  <a href={whatsappLink(orderMessage)} target="_blank" rel="noopener noreferrer">
-                    Order on WhatsApp
-                  </a>
+                  <Link href="/checkout" onClick={() => cartDrawer.set(false)}>
+                    Checkout
+                  </Link>
                 </Button>
-                <Button
-                  type="button"
-                  variant="luxe-outline"
-                  size="xl"
-                  className="w-full"
-                  onClick={() => cartDrawer.set(false)}
+                <Button asChild variant="luxe-outline" size="xl" className="w-full">
+                  <Link href="/cart" onClick={() => cartDrawer.set(false)}>
+                    View bag
+                  </Link>
+                </Button>
+                <a
+                  href={whatsappLink(orderMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 text-center text-xs underline underline-offset-4 hover:text-taupe-deep"
                 >
-                  Continue shopping
-                </Button>
+                  Or order on WhatsApp
+                </a>
               </div>
             </div>
           </>

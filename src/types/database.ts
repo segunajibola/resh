@@ -796,6 +796,7 @@ export type Database = {
           payment_status: Database["public"]["Enums"]["payment_status"]
           phone: string
           placed_at: string
+          public_token: string
           shipped_at: string | null
           state: string
           status: Database["public"]["Enums"]["order_status"]
@@ -837,6 +838,7 @@ export type Database = {
           payment_status?: Database["public"]["Enums"]["payment_status"]
           phone: string
           placed_at?: string
+          public_token?: string
           shipped_at?: string | null
           state: string
           status?: Database["public"]["Enums"]["order_status"]
@@ -878,6 +880,7 @@ export type Database = {
           payment_status?: Database["public"]["Enums"]["payment_status"]
           phone?: string
           placed_at?: string
+          public_token?: string
           shipped_at?: string | null
           state?: string
           status?: Database["public"]["Enums"]["order_status"]
@@ -1470,7 +1473,48 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      create_order: { Args: { p_order: Json }; Returns: Json }
+      delivery_zone_for_state: {
+        Args: { p_state: string }
+        Returns: {
+          allows_pay_on_delivery: boolean
+          country: string
+          created_at: string
+          description: string | null
+          estimated_days_max: number | null
+          estimated_days_min: number | null
+          fee: number
+          free_delivery_threshold: number | null
+          id: string
+          is_active: boolean
+          is_international: boolean
+          name: string
+          sort_order: number
+          states: string[]
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "delivery_zones"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       is_admin: { Args: never; Returns: boolean }
+      price_cart: {
+        Args: {
+          p_discount_code?: string
+          p_email?: string
+          p_items: Json
+          p_state?: string
+          p_user_id?: string
+        }
+        Returns: Json
+      }
+      product_in_collection: {
+        Args: { p_collection: string; p_product: string }
+        Returns: boolean
+      }
       rate_limit_hit: {
         Args: { p_key: string; p_max: number; p_window_seconds: number }
         Returns: boolean

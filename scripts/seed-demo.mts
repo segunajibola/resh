@@ -173,6 +173,37 @@ check(
   ),
 );
 
-check("settings", await db.from("store_settings").update({ announcement: storeSettings.announcement }).eq("id", true));
+// ---------- Checkout demo configuration (all editable in the admin, Phase 6) ----------
+// PLACEHOLDER fees — replace with RESH's real delivery pricing. No delivery
+// times are set, so none are promised to customers.
+const DEMO_ZONES = [
+  { name: "Abuja (FCT)", states: ["FCT (Abuja)"], fee: 2500_00, free_delivery_threshold: 50000_00, allows_pay_on_delivery: true, sort_order: 0 },
+  { name: "Lagos", states: ["Lagos"], fee: 5000_00, free_delivery_threshold: null, allows_pay_on_delivery: false, sort_order: 1 },
+  { name: "Rest of Nigeria", states: [] as string[], fee: 6000_00, free_delivery_threshold: null, allows_pay_on_delivery: false, sort_order: 2 },
+];
+check("clear demo zones", await db.from("delivery_zones").delete().in("name", DEMO_ZONES.map((z) => z.name)));
+check("zones", await db.from("delivery_zones").insert(DEMO_ZONES.map((z) => ({ ...z, description: "Demo zone — set real fees in the admin" }))));
+
+check(
+  "discounts",
+  await db.from("discounts").upsert(
+    {
+      code: "WELCOME10",
+      description: "10% off your first order (demo code)",
+      type: "percentage",
+      value: 10,
+      scope: "all",
+      min_order_amount: 10000_00,
+      usage_limit_per_customer: 1,
+      is_active: true,
+    },
+    { onConflict: "code" },
+  ),
+);
+
+check(
+  "settings",
+  await db.from("store_settings").update({ announcement: storeSettings.announcement, pay_on_delivery_enabled: true }).eq("id", true),
+);
 
 console.log(`Done: ${brandRows.length} brands, ${categoryRows.length} categories, ${collectionRows.length} collections, ${productRows.length} products, ${reviews.length} reviews.`);

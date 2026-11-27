@@ -28,6 +28,7 @@ const columns = [
   {
     title: "Customer care",
     links: [
+      { label: "Track an order", href: "/track" },
       { label: "Delivery information", href: "/policies/delivery" },
       { label: "Returns policy", href: "/policies/returns" },
       { label: "Privacy policy", href: "/policies/privacy" },

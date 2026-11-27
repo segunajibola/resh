@@ -3,6 +3,7 @@ import { Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getMyOrders } from "@/lib/queries/account";
 import { formatMoney, type CurrencyCode } from "@/lib/money";
+import { PAYMENT_STATUS_LABEL } from "@/components/orders/order-detail";
 
 const dateFmt = new Intl.DateTimeFormat("en-NG", { day: "numeric", month: "short", year: "numeric" });
 const label = (s: string) => s.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
@@ -40,11 +41,15 @@ export default async function OrdersPage() {
             <tbody className="divide-y divide-sand">
               {orders.map((o) => (
                 <tr key={o.id}>
-                  <td className="py-4 font-medium">{o.orderNumber}</td>
+                  <td className="py-4 font-medium">
+                    <Link href={`/account/orders/${o.id}`} className="underline underline-offset-4 hover:text-taupe-deep">
+                      {o.orderNumber}
+                    </Link>
+                  </td>
                   <td className="py-4 text-taupe-deep">{dateFmt.format(new Date(o.placedAt))}</td>
                   <td className="py-4">{o.itemCount}</td>
                   <td className="py-4">{label(o.status)}</td>
-                  <td className="py-4">{label(o.paymentStatus)}</td>
+                  <td className="py-4">{PAYMENT_STATUS_LABEL[o.paymentStatus] ?? label(o.paymentStatus)}</td>
                   <td className="py-4 text-right tabular-nums">{formatMoney(o.totalMinor, o.currency as CurrencyCode)}</td>
                 </tr>
               ))}

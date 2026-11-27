@@ -12,8 +12,8 @@ This file tracks progress, setup, architecture decisions and outstanding work.
 | 1 | Foundation: Next.js, Tailwind, shadcn/ui, design tokens, fonts, Supabase clients, structure | ✅ Done |
 | 2 | Storefront UI: home, nav, footer, shop, product cards, product page, collections | ✅ Done (demo data) |
 | 3 | Database: migrations, RLS, auth, connect storefront to Supabase | ✅ Done |
-| 4 | Cart, variants, wishlist, checkout, discounts, order creation | ⏳ Next |
-| 5 | Paystack, Flutterwave, bank transfer, pay on delivery, WhatsApp ordering | — |
+| 4 | Cart, variants, wishlist, checkout, discounts, order creation | ✅ Done |
+| 5 | Paystack, Flutterwave, bank transfer, pay on delivery, WhatsApp ordering | ⏳ Next |
 | 6 | Admin dashboard | — |
 | 7 | Testing, hardening, Vercel + Supabase deployment | — |
 
@@ -114,6 +114,43 @@ npm run dev
 - On a product page → "Write a review" → it appears only after approval (Table Editor → reviews → status `approved`, or the admin in Phase 6).
 - Forgot password → email → choose a new password.
 
+### Phase 4 — what was done
+**Database** (`20261128000001_checkout.sql`):
+- `price_cart()` — the single source of truth for what a bag costs: current DB prices, stock checks, discount rules (active/dates/min order/global + per-customer limits/product & collection scope, % or fixed), delivery zone for the state (state-specific zone beats the catch-all; free-delivery threshold). Used by the cart, checkout summary and order creation.
+- `create_order()` — one transaction: idempotency check, row-locks the variants, re-prices via `price_cart`, validates payment method against settings + zone, writes the order, item snapshots, stock decrement, inventory movements, discount usage and status history. Duplicate submits return the original order.
+- `orders.public_token` — unguessable link for guest order pages.
+- Both functions are callable **only by the server** (service role) — browsers can't probe discount codes or forge orders.
+
+**Storefront:**
+- `/cart` — server-priced bag: change size per line, quantities, remove, stock/availability warnings, discount code, delivery estimate by state, totals, checkout / WhatsApp.
+- `/checkout` — guest or signed-in; saved-address picker; contact + Nigerian address; payment methods shown only if implemented + enabled + allowed for the delivery zone; live summary; idempotent "Place order".
+- `/order/[token]` — confirmation & status page (progress, items, totals, payment, delivery, updates, WhatsApp help).
+- `/account/orders/[id]` — same view inside the account; order list links to it.
+- `/track` — guest lookup by order number + email (rate limited). Footer link added.
+- Bag drawer → Checkout / View bag; product "Buy now" → checkout.
+- Bag syncs to the customer's account (like the wishlist) and is cleared from the device on sign-out.
+
+**Payment in this phase:** **Pay on Delivery** works end to end (zone-dependent). Paystack, Flutterwave and bank transfer are wired into the data model but hidden until Phase 5 implements them; if no method is available, checkout offers WhatsApp ordering instead.
+
+**Demo configuration** (`npm run db:seed`, all editable data — not code): zones *Abuja (FCT)* ₦2,500 (free over ₦50,000, pay on delivery allowed), *Lagos* ₦5,000, *Rest of Nigeria* ₦6,000; demo code `WELCOME10` (10% off over ₦10,000, once per customer); pay on delivery enabled. **Replace the fees and delete `WELCOME10` before launch** (admin in Phase 6, or Table Editor).
+
+**Verified:**
+- `npm run test:checkout` — **31/31** against the live functions (own throwaway product/codes): pricing, merging, stock limits, % / fixed / scoped / expired / min-order / per-customer discounts, zone matching + free threshold, POD zone rule, disabled methods, idempotency (no double charge or double stock decrement), item snapshots, history, inventory movements, discount usage, and a **concurrent race for the last unit** (exactly one wins).
+- `npm run test:rls` — now also checks customers see only their own orders and can't mark them paid / change totals.
+- `npm run test:e2e` — **34/34** in headless Chrome, including a full guest checkout (bag → WELCOME10 → checkout → Lagos blocks POD → Abuja fee → place order → confirmation → stock −1 → bag emptied → track-order lookup) and bag sync across sign-out/sign-in.
+- typecheck, lint, production build.
+
+### Phase 4 — how to check it yourself
+```bash
+npm run dev
+```
+- Add two products (one with several sizes) → open the bag → change size/quantity → apply `WELCOME10`.
+- Checkout as a guest → choose Lagos (pay on delivery disabled) → FCT (Abuja) → place order → you land on the confirmation page.
+- Supabase Table Editor → `orders`, `order_items`, `inventory_movements` → see the order, snapshots and stock change.
+- `/track` → order number + email → same order page.
+- Sign in, check out with a saved address, then view it under Account → Orders.
+- Test orders you place stay in the database — delete them in the Table Editor (and add the stock back) or leave them for the admin in Phase 6.
+
 ---
 
 ## Setup
@@ -134,6 +171,7 @@ npm run dev
 | `npm run db:types` | Regenerate `src/types/database.ts` from the live schema |
 | `npm run db:seed` | Load/refresh the demo catalogue (service role, idempotent) |
 | `npm run test:rls` | Authorization test suite against the Supabase project in `.env.local` |
+| `npm run test:checkout` | Pricing / discount / delivery / order-creation tests against the live DB functions |
 | `npm run test:e2e` | Headless-Chrome smoke test against a running server (`npm run build && npm start` first) |
 | `npm run demo:art` | Regenerate demo SVG imagery |
 
@@ -241,4 +279,6 @@ The 22 requested tables (`profiles, addresses, products, product_images, brands,
 - [x] Brands: **both** RESH own-label and designer brands — `brands.is_house_brand` marks the own label. Demo designer houses "Maison Lune" / "Atelier Noor" are fictional placeholders.
 - [ ] Supabase dashboard: URL configuration + custom SMTP (see Phase 3 set-up).
 - [ ] Docker Desktop didn't start on this machine (probably needs first-run acceptance). Not required — tests run against the hosted project.
-- [ ] Which currencies to *display* at launch (NGN only, or NGN + USD/GBP estimates)?
+- [ ] Which currencies to *display* at launch (NGN only, or NGN + USD/GBP estimates)? Currency selector is planned with Phase 5 payments.
+- [ ] Real delivery zones, fees, (optional) delivery times and pay-on-delivery areas — demo values are live until then.
+- [ ] Delete the demo `WELCOME10` code before launch.

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Minus, Plus, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -43,6 +44,7 @@ function StockStatus({ stock }: { stock: number }) {
  * Changing the size updates price and availability immediately.
  */
 export function ProductPurchase({ variants, defaultVariantId, wishlistItem, productUrl }: Props) {
+  const router = useRouter();
   const [variantId, setVariantId] = useState(defaultVariantId);
   const [qty, setQty] = useState(1);
   const variant = variants.find((v) => v.variantId === variantId) ?? variants[0];
@@ -141,14 +143,14 @@ export function ProductPurchase({ variants, defaultVariantId, wishlistItem, prod
         <WishlistButton item={wishlistItem} variant="button" />
       </div>
 
-      {/* Phase 4 sends "Buy now" straight to checkout; until then it opens the bag. */}
+      {/* Buy now: add to the bag and go straight to checkout. */}
       <Button
         type="button"
         variant="luxe-outline"
         size="xl"
         disabled={soldOut}
         onClick={() => {
-          if (addToBag()) cartActions.open();
+          if (addToBag()) router.push("/checkout");
         }}
       >
         Buy now
